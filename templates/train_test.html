@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train-Test Split</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Train-Test Split</h1>
+        <div class="nav">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('eda') }}">EDA</a>
+            <a href="{{ url_for('preprocessing') }}">Preprocessing</a>
+            <a href="{{ url_for('naive_bayes') }}">Naive Bayes</a>
+            <a href="{{ url_for('ridge') }}">Ridge Classifier</a>
+            <a href="{{ url_for('cascade') }}">Cascade Ensemble</a>
+            <a href="{{ url_for('predictions') }}">Predictions</a>
+        </div>
+        <h2>Split Information</h2>
+        <p>Training Features Shape: {{ split_info['X_train_shape'] }}</p>
+        <p>Test Features Shape: {{ split_info['X_test_shape'] }}</p>
+        <p>Training Labels Shape: {{ split_info['y_train_shape'] }}</p>
+        <p>Test Labels Shape: {{ split_info['y_test_shape'] }}</p>
+    </div>
+</body>
+</html>

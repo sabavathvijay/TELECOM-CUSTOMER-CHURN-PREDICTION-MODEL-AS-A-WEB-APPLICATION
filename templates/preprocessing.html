@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Preprocessing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Data Preprocessing</h1>
+        <div class="nav">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('eda') }}">EDA</a>
+            <a href="{{ url_for('train_test') }}">Train-Test Split</a>
+            <a href="{{ url_for('naive_bayes') }}">Naive Bayes</a>
+            <a href="{{ url_for('ridge') }}">Ridge Classifier</a>
+            <a href="{{ url_for('cascade') }}">Cascade Ensemble</a>
+            <a href="{{ url_for('predictions') }}">Predictions</a>
+        </div>
+        <h2>Original Data (First 5 Rows)</h2>
+        <div class="table-container">
+            {{ original_head | safe }}
+        </div>
+        <h2>Processed Data (First 5 Rows)</h2>
+        <div class="table-container">
+            {{ processed_head | safe }}
+        </div>
+    </div>
+</body>
+</html>

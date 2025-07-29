@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naive Bayes Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Naive Bayes Classifier</h1>
+        <div class="nav">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('eda') }}">EDA</a>
+            <a href="{{ url_for('preprocessing') }}">Preprocessing</a>
+            <a href="{{ url_for('train_test') }}">Train-Test Split</a>
+            <a href="{{ url_for('ridge') }}">Ridge Classifier</a>
+            <a href="{{ url_for('cascade') }}">Cascade Ensemble</a>
+            <a href="{{ url_for('predictions') }}">Predictions</a>
+        </div>
+        <h2>{{ results['Model'] }} Results</h2>
+        <p>Accuracy: {{ results['Accuracy'] | round(3) }}</p>
+        <p>Precision: {{ results['Precision'] | round(3) }}</p>
+        <p>Recall: {{ results['Recall'] | round(3) }}</p>
+        <p>F1 Score: {{ results['F1'] | round(3) }}</p>
+        <h3>Classification Report</h3>
+        <pre>{{ results['Classification Report'] }}</pre>
+        <h3>Confusion Matrix</h3>
+        <img src="data:image/png;base64,{{ results['Confusion Matrix Plot'] }}" alt="Confusion Matrix">
+    </div>
+</body>
+</html>

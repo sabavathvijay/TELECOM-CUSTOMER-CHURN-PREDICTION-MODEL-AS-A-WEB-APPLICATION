@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telco Customer Churn Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Telco Customer Churn Analysis</h1>
+        <div class="nav">
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('eda') }}">EDA</a>
+            <a href="{{ url_for('preprocessing') }}">Preprocessing</a>
+            <a href="{{ url_for('train_test') }}">Train-Test Split</a>
+            <a href="{{ url_for('naive_bayes') }}">Naive Bayes</a>
+            <a href="{{ url_for('ridge') }}">Ridge Classifier</a>
+            <a href="{{ url_for('cascade') }}">Cascade Ensemble</a>
+            <a href="{{ url_for('predictions') }}">Predictions</a>
+        </div>
+        <p>Welcome to the Telco Customer Churn Analysis application. Navigate using the links above.</p>
+    </div>
+</body>
+</html>

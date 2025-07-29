@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Data Predictions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Test Data Predictions</h1>
+        <div class="nav">
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('eda') }}">EDA</a>
+            <a href="{{ url_for('preprocessing') }}">Preprocessing</a>
+            <a href="{{ url_for('train_test') }}">Train-Test Split</a>
+            <a href="{{ url_for('naive_bayes') }}">Naive Bayes</a>
+            <a href="{{ url_for('ridge') }}">Ridge Classifier</a>
+            <a href="{{ url_for('cascade') }}">Cascade Ensemble</a>
+        </div>
+        <h2>Test Data with Predictions</h2>
+        <div class="table-container">
+            {{ predictions['test_data_html'] | safe }}
+        </div>
+        <h2>Predictions</h2>
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Naive Bayes</th>
+                        <th>Ridge Classifier</th>
+                        <th>Cascade Ensemble</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in range(predictions['customer_ids']|length) %}
+                        <tr>
+                            <td>{{ predictions['customer_ids'][i] }}</td>
+                            <td>{{ 'Yes' if predictions['Naive Bayes'][i] == 1 else 'No' }}</td>
+                            <td>{{ 'Yes' if predictions['Ridge Classifier'][i] == 1 else 'No' }}</td>
+                            <td>{{ 'Yes' if predictions['Cascade Ensemble'][i] == 1 else 'No' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
